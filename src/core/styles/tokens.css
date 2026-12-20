@@ -1,0 +1,48 @@
+/* ─────────────────────────────────────────────────────────────
+ * SpeedUI design tokens
+ *
+ * Colors are stored as space-separated RGB channels (e.g. `99 102 241`)
+ * rather than hex. This is required for Tailwind's opacity modifiers
+ * to work: `bg-primary/50` compiles to
+ * `rgb(var(--speedui-primary) / 0.5)`.
+ *
+ * If a token held `#6366f1`, Tailwind could not inject an alpha
+ * channel and `bg-primary/50` would silently do nothing.
+ * ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* Brand */
+  --speedui-primary: 99 102 241;        /* indigo-500 */
+  --speedui-primary-fg: 255 255 255;    /* text on primary */
+
+  /* Surfaces */
+  --speedui-bg: 255 255 255;
+  --speedui-surface: 248 250 252;       /* slate-50 */
+  --speedui-fg: 15 23 42;               /* slate-900 */
+  --speedui-muted: 100 116 139;         /* slate-500 */
+  --speedui-border: 226 232 240;        /* slate-200 */
+
+  /* Feedback */
+  --speedui-danger: 220 38 38;          /* red-600 */
+  --speedui-danger-fg: 255 255 255;
+
+  /* Shape */
+  --speedui-radius: 0.5rem;
+
+  /* Typography */
+  --speedui-font: ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Dark preset. Applied via the `theme="dark"` prop, which adds
+ * this class to the component root. */
+.speedui-theme-dark {
+  --speedui-bg: 15 23 42;               /* slate-900 */
+  --speedui-surface: 30 41 59;          /* slate-800 */
+  --speedui-fg: 248 250 252;            /* slate-50 */
+  --speedui-muted: 148 163 184;         /* slate-400 */
+  --speedui-border: 51 65 85;           /* slate-700 */
+
+  --speedui-danger: 248 113 113;        /* red-400 */
+  --speedui-danger-fg: 15 23 42;
+}

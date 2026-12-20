@@ -1,0 +1,26 @@
+/**
+ * Barrel export for the components tier.
+ * Consumers import from the package root — this barrel exists so
+ * the root src/index.ts can do `export * from "./components"`.
+ */
+
+export { Button } from "./Button";
+export type { ButtonProps, ButtonVariant, ButtonSize } from "./Button";
+
+export { Input } from "./Input";
+export type { InputProps, InputSize } from "./Input";
+
+export { Checkbox } from "./Checkbox";
+export type { CheckboxProps } from "./Checkbox";
+
+export { Card } from "./Card";
+export type { CardProps } from "./Card";
+
+export { Alert } from "./Alert";
+export type { AlertProps, AlertVariant } from "./Alert";
+
+export { Spinner } from "./Spinner";
+export type { SpinnerProps, SpinnerSize } from "./Spinner";
+
+export { Link } from "./Link";
+export type { LinkProps } from "./Link";

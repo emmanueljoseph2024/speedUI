@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+dist/
+build/
+.pack-check/
+
+# docs / playground outputs
+docs/dist/
+playground/dist/
+
+# test / cache
+coverage/
+.vitest/
+*.tsbuildinfo
+
+# env
+.env
+.env.*
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*

@@ -1,0 +1,32 @@
+{
+  "name": "speedui-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "SpeedUI — complete, customizable React UI components. Import and go.",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=18.18.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter speedui build && pnpm build:styles",
+    "build:styles": "node scripts/build-styles.mjs",
+    "dev": "pnpm --filter playground dev",
+    "docs:dev": "pnpm --filter docs dev",
+    "lint": "eslint .",
+    "typecheck": "pnpm --filter speedui typecheck && pnpm --filter docs typecheck && pnpm --filter playground typecheck",
+    "test": "pnpm --filter speedui test",
+    "verify:zero-prop": "pnpm --filter speedui test -- zero-prop",
+    "pack:check": "pnpm --filter speedui pack --pack-destination ../../.pack-check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "@typescript-eslint/eslint-plugin": "^8.8.0",
+    "@typescript-eslint/parser": "^8.8.0",
+    "eslint": "^9.13.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "globals": "^15.11.0",
+    "typescript": "^5.6.2"
+  }
+}

@@ -1,0 +1,19 @@
+/* ─────────────────────────────────────────────────────────────
+ * SpeedUI stylesheet entry
+ *
+ * This is the source file Tailwind compiles. The output goes to
+ * src/styles/speedui.css and is published with the npm package.
+ *
+ * Consumers write:  import "speedui/styles.css"
+ * They never run Tailwind themselves, and never configure
+ * a `content` path pointing at our package.
+ * ───────────────────────────────────────────────────────────── */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens.
+ * Defined after the Tailwind layers so the custom properties
+ * exist before any utility class references them. */
+@import "./core/styles/tokens.css";
