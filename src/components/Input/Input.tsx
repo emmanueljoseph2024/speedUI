@@ -14,9 +14,14 @@ const sizeClasses: Record<InputSize, string> = {
 
 const baseClasses =
   "w-full rounded border bg-bg text-fg placeholder:text-muted " +
-  "transition-colors " +
+  // Smooth transitions on border + ring so focus/hover feel responsive
+  "transition-[border-color,box-shadow] duration-150 ease-out " +
+  // Hover border — subtle darkening signals interactivity
+  "hover:border-border-strong " +
+  // Focus ring
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary " +
   "focus-visible:ring-offset-1 focus-visible:ring-offset-bg " +
+  // Disabled
   "disabled:opacity-50 disabled:cursor-not-allowed";
 
 const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
@@ -31,7 +36,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   ref,
 ) {
   const borderClass = invalid
-    ? "border-danger focus-visible:ring-danger"
+    ? "border-danger hover:border-danger focus-visible:ring-danger"
     : "border-border";
 
   return (

@@ -11,11 +11,11 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: /^speedui$/,
+        find: /^speedui-kit$/,
         replacement: resolve(__dirname, "../src/index.ts"),
       },
       {
-        find: /^speedui\/styles\.css$/,
+        find: /^speedui-kit\/styles\.css$/,
         replacement: resolve(__dirname, "../src/styles/speedui.css"),
       },
     ],

@@ -17,8 +17,9 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
   ref,
 ) {
   const linkClass = cn(
-    "text-primary hover:text-primary/80 focus-visible:outline-none " +
-      "focus-visible:ring-2 focus-visible:ring-primary rounded",
+    "text-primary hover:text-primary-hover " +
+      "transition-colors duration-150 ease-out " +
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded",
     underline && "underline underline-offset-2",
     className,
   );

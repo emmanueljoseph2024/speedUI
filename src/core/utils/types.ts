@@ -25,22 +25,65 @@ export type LinkProps = ComponentPropsWithoutRef<"a">;
 export type RenderLink = (props: LinkProps) => ReactNode;
 
 /**
- * A complete set of design tokens as resolved values (CSS custom
- * properties reference these). Keys mirror the `--speedui-*` names
- * without the prefix.
+ * The complete design token set. Keys mirror the `--speedui-*`
+ * CSS custom properties without the prefix.
+ *
+ * Color values are RGB channel triplets as strings (e.g. "99 102 241"),
+ * not hex — this is required for Tailwind opacity modifiers to work
+ * (`bg-primary/50` compiles to `rgb(var(--speedui-primary) / 0.5)`).
  */
 export interface ThemeTokens {
+  // ── Brand ──────────────────────────────────────────────────
   primary: string;
+  primaryHover: string;
+  primarySoft: string;
   primaryFg: string;
+
+  // ── Neutrals ───────────────────────────────────────────────
   bg: string;
   surface: string;
+  surfaceMuted: string;
+  border: string;
+  borderStrong: string;
   fg: string;
   muted: string;
-  border: string;
+  subtle: string;
+
+  // ── Semantic ───────────────────────────────────────────────
+  success: string;
+  successSoft: string;
+  warning: string;
+  warningSoft: string;
   danger: string;
+  dangerSoft: string;
   dangerFg: string;
+  info: string;
+
+  // ── Shape ──────────────────────────────────────────────────
+  radiusSm: string;
   radius: string;
+  radiusLg: string;
+  radiusFull: string;
+
+  // ── Typography ─────────────────────────────────────────────
   font: string;
+  fontMono: string;
+
+  // ── Shadows ────────────────────────────────────────────────
+  shadowSm: string;
+  shadowMd: string;
+  shadowLg: string;
+  shadowXl: string;
+
+  // ── Motion ─────────────────────────────────────────────────
+  durationFast: string;
+  durationBase: string;
+  durationSlow: string;
+  durationSlower: string;
+  easeOut: string;
+  easeIn: string;
+  easeInOut: string;
+  easeSpring: string;
 }
 
 /**

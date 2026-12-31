@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node ../scripts/build-styles.mjs",
     "dev": "vite",
+    "prebuild": "node ../scripts/build-styles.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
@@ -12,7 +14,7 @@
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "speedui": "workspace:*"
+    "speedui-kit": "^0.1.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.11",

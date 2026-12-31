@@ -1,5 +1,9 @@
 /**
  * Alert — inline status message with optional title, icon, and dismiss.
+ *
+ * Uses the semantic tokens (success-soft, warning-soft, danger-soft,
+ * primary-soft) for tinted backgrounds — modern SaaS style, not solid
+ * color fills. Animates in with a gentle slide-up on mount.
  */
 
 import { forwardRef, type ReactNode } from "react";
@@ -7,10 +11,10 @@ import { cn } from "../../core/utils/cn";
 import type { AlertProps, AlertVariant } from "./Alert.types";
 
 const variantClasses: Record<AlertVariant, string> = {
-  info: "border-primary/40 bg-primary/10 text-fg",
-  success: "border-emerald-500/40 bg-emerald-500/10 text-fg",
-  warning: "border-amber-500/40 bg-amber-500/10 text-fg",
-  danger: "border-danger/40 bg-danger/10 text-fg",
+  info: "border-primary/40 bg-primary-soft text-fg",
+  success: "border-success/40 bg-success-soft text-fg",
+  warning: "border-warning/40 bg-warning-soft text-fg",
+  danger: "border-danger/40 bg-danger-soft text-fg",
 };
 
 const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
@@ -23,21 +27,30 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       role="alert"
       className={cn(
         "flex items-start gap-3 rounded border p-4 text-sm",
+        "speedui-animate-slide-up",
         variantClasses[variant],
         className,
       )}
       {...rest}
     >
-      {icon && <span className="mt-0.5 shrink-0">{icon as ReactNode}</span>}
+      {icon && (
+        <span className="mt-0.5 shrink-0">{icon as ReactNode}</span>
+      )}
       <div className="flex-1 min-w-0">
         {title && <p className="font-medium">{title}</p>}
-        {children && <div className={title ? "mt-1 text-muted" : ""}>{children}</div>}
+        {children && (
+          <div className={title ? "mt-1 text-muted" : ""}>{children}</div>
+        )}
       </div>
       {onDismiss && (
         <button
           type="button"
           onClick={onDismiss}
-          className="ml-2 shrink-0 rounded p-1 text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className={cn(
+            "ml-2 shrink-0 rounded p-1 text-muted hover:text-fg",
+            "transition-colors duration-150",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+          )}
           aria-label="Dismiss alert"
         >
           <svg

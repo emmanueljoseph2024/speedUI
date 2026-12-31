@@ -1,5 +1,5 @@
 {
-  "name": "speedui",
+  "name": "speedui-kit",
   "version": "0.1.0",
   "description": "Complete, customizable React UI components. Import and go.",
   "type": "module",
@@ -22,7 +22,7 @@
     "./styles.css": "./styles/speedui.css"
   },
   "scripts": {
-    "build": "vite build && tsc --emitDeclarationOnly --outDir dist",
+"build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly --outDir dist",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

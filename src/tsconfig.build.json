@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+    "compilerOptions": {
+    "declarationMap": false
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "test/**",
+    "vite.config.ts"
+  ]
+}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Login, ThemeProvider } from "speedui";
+import { Login, ThemeProvider, type LoginCredentials } from "speedui-kit";
 
 /**
  * Playground: renders Login in several configurations.
@@ -91,12 +91,12 @@ export default function App() {
 
       {variant === "with-onsubmit" && (
         <Login
-          onSubmit={async (creds) => {
+          onSubmit={async (creds: LoginCredentials) => {
             console.log("Submitted credentials:", creds);
             await new Promise((r) => setTimeout(r, 1200));
           }}
-          onSuccess={(creds) => console.log("Success:", creds)}
-          onError={(err) => console.error("Error:", err)}
+          onSuccess={(creds: LoginCredentials) => console.log("Success:", creds)}
+          onError={(err: unknown) => console.error("Error:", err)}
         />
       )}
 

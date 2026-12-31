@@ -12,7 +12,7 @@
  */
 
 import { useState, type ReactNode } from "react";
-import { Login } from "speedui";
+import { Login } from "speedui-kit";
 import { Preview } from "../components/Preview";
 import { CodeBlock } from "../components/CodeBlock";
 
@@ -30,7 +30,7 @@ import { cn } from "../../core/utils/cn";
 import { LOGIN_DEFAULTS, type LoginCredentials } from "./Login.defaults";
 import type { LoginProps } from "./Login.types";
 
-// Full source available at github.com/your-org/speedui
+// Full source available at github.com/emmanuel-joseph/speedui-kit
 // Copy the file, adjust imports, own it.`;
 
 interface PropDoc {
@@ -65,7 +65,7 @@ export function LoginDocs(): ReactNode {
 
   const copyInstall = async () => {
     try {
-      await navigator.clipboard.writeText("npm install speedui");
+      await navigator.clipboard.writeText("npm install speedui-kit");
       setCopiedInstall(true);
       setTimeout(() => setCopiedInstall(false), 1500);
     } catch {
@@ -95,7 +95,7 @@ export function LoginDocs(): ReactNode {
           fontSize: 14,
         }}
       >
-        <code style={{ flex: 1 }}>npm install speedui</code>
+        <code style={{ flex: 1 }}>npm install speedui-kit</code>
         <button
           type="button"
           onClick={copyInstall}
@@ -122,8 +122,8 @@ export function LoginDocs(): ReactNode {
       </Preview>
 
       <CodeBlock
-        code={`import { Login } from "speedui";
-import "speedui/styles.css";
+        code={`import { Login } from "speedui-kit";
+import "speedui-kit/styles.css";
 
 export default function App() {
   return <Login />;

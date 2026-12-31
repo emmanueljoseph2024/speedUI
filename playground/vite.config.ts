@@ -12,12 +12,12 @@ export default defineConfig({
     alias: [
       // Exact match for the package root — do NOT prefix-match subpaths
       {
-        find: /^speedui$/,
+        find: /^speedui-kit$/,
         replacement: resolve(__dirname, "../src/index.ts"),
       },
       // Explicitly map the CSS subpath to the compiled stylesheet
       {
-        find: /^speedui\/styles\.css$/,
+        find: /^speedui-kit\/styles\.css$/,
         replacement: resolve(__dirname, "../src/styles/speedui.css"),
       },
     ],

@@ -9,11 +9,147 @@
  * a `content` path pointing at our package.
  * ───────────────────────────────────────────────────────────── */
 
+/* Token definitions MUST come before @tailwind.
+ * Per CSS spec, @import must precede all other rules; Tailwind v3
+ * silently drops an @import placed after @tailwind. If it drops,
+ * the `:root { --speedui-* }` block never reaches the compiled CSS
+ * and every token-based rule becomes invalid (page looks unstyled). */
+@import "./core/styles/tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Theme tokens.
- * Defined after the Tailwind layers so the custom properties
- * exist before any utility class references them. */
-@import "./core/styles/tokens.css";
+/* ─────────────────────────────────────────────────────────────
+ * SpeedUI Animations
+ *
+ * Keyframes + utility classes for motion.
+ * Duration and easing values come from the motion tokens in
+ * tokens.css — change them there, all animations follow.
+ *
+ * Only `transform` and `opacity` are animated — GPU-accelerated,
+ * smooth on every device. Never animate layout properties
+ * (width, height, top, left) — they trigger reflow.
+ * ───────────────────────────────────────────────────────────── */
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+
+@keyframes speedui-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes speedui-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes speedui-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes speedui-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes speedui-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-4px); }
+  40%      { transform: translateX(4px); }
+  60%      { transform: translateX(-3px); }
+  80%      { transform: translateX(3px); }
+}
+
+@keyframes speedui-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes speedui-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+@keyframes speedui-pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes speedui-check-draw {
+  from { stroke-dashoffset: 24; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ── Utility classes ───────────────────────────────────────── */
+
+.speedui-animate-fade-in {
+  animation: speedui-fade-in var(--speedui-duration-base) var(--speedui-ease-out);
+}
+
+.speedui-animate-fade-out {
+  animation: speedui-fade-out var(--speedui-duration-fast) var(--speedui-ease-in);
+}
+
+.speedui-animate-slide-up {
+  animation: speedui-slide-up var(--speedui-duration-slow) var(--speedui-ease-out);
+}
+
+.speedui-animate-scale-in {
+  animation: speedui-scale-in var(--speedui-duration-base) var(--speedui-ease-out);
+}
+
+.speedui-animate-shake {
+  animation: speedui-shake 400ms linear;
+}
+
+.speedui-animate-spin {
+  animation: speedui-spin 1s linear infinite;
+}
+
+.speedui-animate-pulse {
+  animation: speedui-pulse 2s var(--speedui-ease-in-out) infinite;
+}
+
+.speedui-animate-pop {
+  animation: speedui-pop var(--speedui-duration-slow) var(--speedui-ease-out);
+}
+
+.speedui-animate-check {
+  animation: speedui-check-draw 400ms var(--speedui-ease-out) 100ms forwards;
+}
+
+/* ── Reduced motion ────────────────────────────────────────── *
+ * Users who get motion sick, have vestibular disorders, or
+ * simply prefer no animation must be able to opt out.
+ * This block neutralizes every SpeedUI animation for them.
+ * Non-negotiable — it's the accessibility guarantee. */
+
+@media (prefers-reduced-motion: reduce) {
+  .speedui-animate-fade-in,
+  .speedui-animate-fade-out,
+  .speedui-animate-slide-up,
+  .speedui-animate-scale-in,
+  .speedui-animate-shake,
+  .speedui-animate-spin,
+  .speedui-animate-pulse,
+  .speedui-animate-pop,
+  .speedui-animate-check {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

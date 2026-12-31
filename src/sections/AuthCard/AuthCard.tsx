@@ -86,7 +86,12 @@ const AuthCard = forwardRef<HTMLDivElement, AuthCardProps>(function AuthCard(
   return (
     <div
       className={cn(
-        "min-h-screen w-full bg-bg text-fg flex items-center justify-center px-4 py-12",
+        // Full-viewport layout. The page background is slightly tinted
+        // (bg-surface) so the white card lifts off it with depth —
+        // the classic SaaS auth pattern. In dark mode the tokens swap
+        // roles: page = slate-800, card = slate-900. Deliberate — in
+        // dark UIs, an "inset" card reads better than a "lifted" one.
+        "min-h-screen w-full bg-surface text-fg flex items-center justify-center px-4 py-12",
         themeClass,
         className,
       )}
@@ -96,7 +101,11 @@ const AuthCard = forwardRef<HTMLDivElement, AuthCardProps>(function AuthCard(
       <div
         ref={ref}
         className={cn(
-          "w-full max-w-md rounded-lg border border-border bg-bg p-8 shadow-sm",
+          // Card: max-w-md (~28rem) is the auth sweet spot.
+          // shadow-lg lifts it off the tinted background.
+          "w-full max-w-md rounded-lg border border-border bg-bg p-8 shadow-lg",
+          // Subtle entrance — the whole card fades + slides up on mount.
+          "speedui-animate-slide-up",
         )}
       >
         {header ? (

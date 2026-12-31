@@ -14,13 +14,21 @@ import type { ButtonProps, ButtonVariant, ButtonSize } from "./Button.types";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-[rgb(var(--speedui-primary-fg))] hover:bg-primary/90 focus-visible:ring-primary",
+    "bg-primary text-[rgb(var(--speedui-primary-fg))] " +
+    "hover:bg-primary-hover " +
+    "focus-visible:ring-primary",
   secondary:
-    "bg-surface text-fg border border-border hover:bg-muted/10 focus-visible:ring-primary",
+    "bg-surface text-fg border border-border " +
+    "hover:bg-surface-muted hover:border-border-strong " +
+    "focus-visible:ring-primary",
   ghost:
-    "bg-transparent text-fg hover:bg-muted/10 focus-visible:ring-primary",
+    "bg-transparent text-fg " +
+    "hover:bg-surface-muted " +
+    "focus-visible:ring-primary",
   danger:
-    "bg-danger text-[rgb(var(--speedui-danger-fg))] hover:bg-danger/90 focus-visible:ring-danger",
+    "bg-danger text-[rgb(var(--speedui-danger-fg))] " +
+    "hover:bg-danger/90 " +
+    "focus-visible:ring-danger",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -31,8 +39,14 @@ const sizeClasses: Record<ButtonSize, string> = {
 
 const baseClasses =
   "inline-flex items-center justify-center gap-2 rounded font-medium " +
-  "transition-colors focus-visible:outline-none focus-visible:ring-2 " +
+  // Color transitions for hover/focus
+  "transition-colors duration-150 ease-out " +
+  // Press feedback — subtle scale down on click
+  "active:scale-[0.98] transition-transform " +
+  // Focus ring (keyboard only)
+  "focus-visible:outline-none focus-visible:ring-2 " +
   "focus-visible:ring-offset-2 focus-visible:ring-offset-bg " +
+  // Disabled state
   "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none " +
   "whitespace-nowrap select-none";
 
@@ -71,7 +85,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     >
       {loading ? (
         <span
-          className="inline-block size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+          className="inline-block size-4 speedui-animate-spin rounded-full border-2 border-current border-t-transparent"
           aria-hidden="true"
         />
       ) : (

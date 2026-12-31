@@ -30,18 +30,17 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
       ref={ref}
       className={cn(
         "rounded-lg border border-border bg-bg text-fg",
-        elevated && "shadow-sm",
+        // Elevated cards get a shadow that lifts on hover — subtle
+        // interactivity signal for clickable cards (dashboard tiles,
+        // pricing cards, stat cards).
+        elevated &&
+          "shadow-sm transition-shadow duration-200 ease-out hover:shadow-md",
         className,
       )}
       {...rest}
     >
       {header && (
-        <div
-          className={cn(
-            "border-b border-border",
-            padding === "none" ? "px-6 py-4" : "px-6 py-4",
-          )}
-        >
+        <div className="border-b border-border px-6 py-4">
           {header as ReactNode}
         </div>
       )}

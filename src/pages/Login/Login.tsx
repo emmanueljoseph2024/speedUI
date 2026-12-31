@@ -69,7 +69,9 @@ export function Login({
   const form = useForm<LoginCredentials>({
     initialValues: { email: "", password: "", rememberMe: false },
     validate: validateCredentials,
-    onSubmit: onSubmit as ((values: LoginCredentials) => void | Promise<void>) | undefined,
+    onSubmit: onSubmit as
+      | ((values: LoginCredentials) => void | Promise<void>)
+      | undefined,
     onSuccess,
     onError,
   });
@@ -81,7 +83,9 @@ export function Login({
   const passwordErrorId = `${passwordId}-error`;
 
   const emailError = form.touched.email ? form.errors.email : undefined;
-  const passwordError = form.touched.password ? form.errors.password : undefined;
+  const passwordError = form.touched.password
+    ? form.errors.password
+    : undefined;
 
   // ── Success state: replaces the form entirely ────────────────
   if (form.isSuccess) {
@@ -93,19 +97,41 @@ export function Login({
         className={className}
       >
         <div className="flex flex-col items-center gap-4">
+          {/*
+           * The success icon — three animations compose:
+           *   1. The circle pops in (scale 0.5 → 1.1 → 1) with spring easing.
+           *   2. The checkmark draws itself (stroke-dashoffset 24 → 0).
+           *   3. The "Redirecting" spinner fades in after.
+           *
+           * This is the "it worked!" moment — it should feel alive.
+           */}
           <div
-            className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary"
+            className={cn(
+              "flex size-12 items-center justify-center rounded-full",
+              "bg-success-soft text-success",
+              "speedui-animate-pop",
+            )}
             aria-hidden="true"
           >
-            <svg viewBox="0 0 20 20" fill="currentColor" className="size-6">
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="size-6"
+            >
               <path
-                fillRule="evenodd"
-                d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 0 1 1.4-1.4l3.3 3.3 6.8-6.8a1 1 0 0 1 1.4 0Z"
-                clipRule="evenodd"
+                d="M4 10l4 4 8-8"
+                strokeDasharray={24}
+                className="speedui-animate-check"
               />
             </svg>
           </div>
-          <Spinner label="Redirecting" />
+          <div className="speedui-animate-fade-in">
+            <Spinner label="Redirecting" />
+          </div>
         </div>
       </AuthCard>
     );
@@ -144,8 +170,16 @@ export function Login({
           </Alert>
         )}
 
-        <div className="space-y-1">
-          <label htmlFor={emailId} className="block text-sm font-medium text-fg">
+        <div
+          className={cn(
+            "space-y-1",
+            emailError && "speedui-animate-shake",
+          )}
+        >
+          <label
+            htmlFor={emailId}
+            className="block text-sm font-medium text-fg"
+          >
             {LOGIN_DEFAULTS.emailLabel}
           </label>
           <Input
@@ -161,13 +195,22 @@ export function Login({
             disabled={form.isSubmitting}
           />
           {emailError && (
-            <p id={emailErrorId} className="text-xs text-danger" role="alert">
+            <p
+              id={emailErrorId}
+              className="text-xs text-danger speedui-animate-fade-in"
+              role="alert"
+            >
               {emailError}
             </p>
           )}
         </div>
 
-        <div className="space-y-1">
+        <div
+          className={cn(
+            "space-y-1",
+            passwordError && "speedui-animate-shake",
+          )}
+        >
           <div className="flex items-center justify-between">
             <label
               htmlFor={passwordId}
@@ -199,7 +242,11 @@ export function Login({
             disabled={form.isSubmitting}
           />
           {passwordError && (
-            <p id={passwordErrorId} className="text-xs text-danger" role="alert">
+            <p
+              id={passwordErrorId}
+              className="text-xs text-danger speedui-animate-fade-in"
+              role="alert"
+            >
               {passwordError}
             </p>
           )}
