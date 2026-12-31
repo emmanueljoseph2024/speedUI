@@ -1,0 +1,33 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build library
+        run: pnpm --filter speedui-kit build
+
+      - name: Build styles
+        run: pnpm build:styles
+
+      - name: Publish to npm
+        run: pnpm --filter speedui-kit publish --no-git-checks --access public

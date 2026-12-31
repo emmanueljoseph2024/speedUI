@@ -1,7 +1,12 @@
 {
   "name": "speedui-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Complete, customizable React UI components. Import and go.",
+  "homepage": "https://speedui.emmanuelay897.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/emmanueljoseph2024/speedUI.git"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -22,7 +27,7 @@
     "./styles.css": "./styles/speedui.css"
   },
   "scripts": {
-"build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly --outDir dist",
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly --outDir dist",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
