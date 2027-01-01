@@ -14,6 +14,9 @@ import { ButtonDocs } from "./pages/ButtonDocs";
 import { InputDocs } from "./pages/InputDocs";
 import { CheckboxDocs } from "./pages/CheckboxDocs";
 import { CardDocs } from "./pages/CardDocs";
+import { AlertDocs } from "./pages/AlertDocs";
+import { SpinnerDocs } from "./pages/SpinnerDocs";
+import { LinkDocs } from "./pages/LinkDocs";
 
 type Page =
   | "overview"
@@ -24,7 +27,10 @@ type Page =
   | "button"
   | "input"
   | "checkbox"
-  | "card";
+  | "card"
+  | "alert"
+  | "spinner"
+  | "link";
 
 interface NavGroup {
   label: string;
@@ -52,6 +58,9 @@ const NAV_GROUPS: NavGroup[] = [
       { page: "input", label: "Input" },
       { page: "checkbox", label: "Checkbox" },
       { page: "card", label: "Card" },
+      { page: "alert", label: "Alert" },
+      { page: "spinner", label: "Spinner" },
+      { page: "link", label: "Link" },
     ],
   },
 ];
@@ -268,6 +277,9 @@ export default function App(): ReactNode {
         {page === "input" && <InputDocs />}
         {page === "checkbox" && <CheckboxDocs />}
         {page === "card" && <CardDocs />}
+        {page === "alert" && <AlertDocs />}
+        {page === "spinner" && <SpinnerDocs />}
+        {page === "link" && <LinkDocs />}
       </main>
     </div>
   );
