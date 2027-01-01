@@ -7,6 +7,12 @@ export default defineConfig({
   server: {
     port: 5174,
     open: true,
+    fs: {
+      // Allow Vite to read files outside docs/ (needed for ?raw imports
+      // of ../src/... in LoginDocs.tsx and SignupDocs.tsx — the docs
+      // inline the real component source at build time).
+      allow: [".."],
+    },
   },
   resolve: {
     alias: [

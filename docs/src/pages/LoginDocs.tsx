@@ -15,23 +15,9 @@ import { useState, type ReactNode } from "react";
 import { Login } from "speedui-kit";
 import { Preview } from "../components/Preview";
 import { CodeBlock } from "../components/CodeBlock";
-
-/** Source shown in the "copy-paste" section — this is the real Login.tsx. */
-const LOGIN_SOURCE = `import { useId, type ReactNode } from "react";
-import { AuthCard } from "../../sections/AuthCard";
-import { Button } from "../../components/Button";
-import { Input } from "../../components/Input";
-import { Checkbox } from "../../components/Checkbox";
-import { Alert } from "../../components/Alert";
-import { Spinner } from "../../components/Spinner";
-import { Link } from "../../components/Link";
-import { useForm } from "../../primitives/useForm";
-import { cn } from "../../core/utils/cn";
-import { LOGIN_DEFAULTS, type LoginCredentials } from "./Login.defaults";
-import type { LoginProps } from "./Login.types";
-
-// Full source available at github.com/emmanuel-joseph/speedui-kit
-// Copy the file, adjust imports, own it.`;
+// Real source, inlined at build time via Vite's ?raw import — always
+// reflects the current Login.tsx, never a stale hardcoded copy.
+import loginSource from "../../../src/pages/Login/Login.tsx?raw";
 
 interface PropDoc {
   name: string;
@@ -191,10 +177,35 @@ export default function App() {
       {/* ── Copy the source ────────────────────────────────── */}
       <h2 style={{ fontSize: 22, fontWeight: 600, marginTop: 40 }}>Copy the source</h2>
       <p style={{ color: "rgb(var(--speedui-muted))", marginBottom: 16 }}>
-        Want to own the code? Copy this file into your project — adjust the
-        imports to your structure, and it's yours.
+        Want to own the code? Copy this file into your project. The imports
+        inside point at SpeedUI's internals — you have two options:
       </p>
-      <CodeBlock code={LOGIN_SOURCE} language="tsx" filename="Login.tsx" />
+      <ul
+        style={{
+          color: "rgb(var(--speedui-muted))",
+          marginBottom: 16,
+          paddingLeft: 20,
+          fontSize: 14,
+        }}
+      >
+        <li style={{ marginBottom: 8 }}>
+          <strong style={{ color: "rgb(var(--speedui-fg))" }}>Keep using the library:</strong>{" "}
+          replace the relative imports (<code>../../components/...</code>,{" "}
+          <code>../../core/...</code>) with{" "}
+          <code>import {"{"} ... {"}"} from "speedui-kit"</code>. Every piece
+          the file needs — <code>AuthCard</code>, <code>Button</code>,{" "}
+          <code>Input</code>, <code>useForm</code>, <code>cn</code>, and so on —
+          is a public export. The copied file becomes your own{" "}
+          <code>Login.tsx</code>, customizable freely.
+        </li>
+        <li>
+          <strong style={{ color: "rgb(var(--speedui-fg))" }}>Full eject:</strong>{" "}
+          copy the whole dependency chain too (components, sections,
+          primitives, core) and adjust every relative path. Complete
+          ownership, no dependency on SpeedUI at runtime.
+        </li>
+      </ul>
+      <CodeBlock code={loginSource} language="tsx" filename="Login.tsx" />
     </article>
   );
 }
