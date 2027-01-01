@@ -1,12 +1,18 @@
 /**
  * Docs site shell — header with hamburger menu, minimal page switcher.
  *
- * The nav lives in a collapsible menu — opens via the hamburger button
- * (works on both desktop and mobile). Clicking a nav item closes the
- * menu. A backdrop behind the menu closes it on outside click.
+ * The nav lives in a collapsible menu. The backdrop behind the menu
+ * uses the header's measured height (not a hardcoded value) so it
+ * always starts exactly at the header's bottom edge.
  */
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { LoginDocs } from "./pages/LoginDocs";
 import { SignupDocs } from "./pages/SignupDocs";
 import { PasswordResetDocs } from "./pages/PasswordResetDocs";
@@ -24,9 +30,26 @@ const NAV_ITEMS: { page: Page; label: string }[] = [
 export default function App(): ReactNode {
   const [page, setPage] = useState<Page>("login");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerHeight, setHeaderHeight] = useState(0);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Measure the header's height — used to position the backdrop
+  // exactly at the header's bottom edge (no hardcoded value).
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+
+    const measure = () => setHeaderHeight(el.getBoundingClientRect().height);
+    measure();
+
+    // Re-measure on resize (window or header — content may wrap).
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const navButtonStyle = (active: boolean): CSSProperties => ({
-    background: "none",
+    background: active ? "rgb(var(--speedui-primary-soft))" : "transparent",
     border: "none",
     cursor: "pointer",
     color: active
@@ -55,6 +78,7 @@ export default function App(): ReactNode {
       }}
     >
       <header
+        ref={headerRef}
         style={{
           borderBottom: "1px solid rgb(var(--speedui-border))",
           padding: "14px 24px",
@@ -87,7 +111,7 @@ export default function App(): ReactNode {
             Docs
           </span>
 
-          {/* Hamburger button — pushed to the right */}
+          {/* Hamburger button */}
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
@@ -108,7 +132,6 @@ export default function App(): ReactNode {
             }}
           >
             {menuOpen ? (
-              // X icon when open
               <svg
                 width="20"
                 height="20"
@@ -122,7 +145,6 @@ export default function App(): ReactNode {
                 <path d="M5 5l10 10M15 5L5 15" />
               </svg>
             ) : (
-              // Hamburger icon when closed
               <svg
                 width="20"
                 height="20"
@@ -139,22 +161,22 @@ export default function App(): ReactNode {
           </button>
         </div>
 
-        {/* Menu — dropdown positioned below the header */}
         {menuOpen && (
           <>
-            {/* Backdrop — clicking closes the menu */}
+            {/* Backdrop — starts exactly at the header's bottom edge
+                (measured, not hardcoded) */}
             <div
               onClick={() => setMenuOpen(false)}
               style={{
                 position: "fixed",
                 inset: 0,
-                top: 60,
+                top: headerHeight,
                 background: "rgba(0, 0, 0, 0.1)",
                 zIndex: 15,
               }}
               aria-hidden="true"
             />
-            {/* Menu panel */}
+            {/* Menu panel — positioned absolute below the header */}
             <nav
               id="docs-nav-menu"
               aria-label="Docs navigation"
@@ -166,7 +188,8 @@ export default function App(): ReactNode {
                 background: "rgb(var(--speedui-bg))",
                 border: "1px solid rgb(var(--speedui-border))",
                 borderRadius: 8,
-                boxShadow: "0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+                boxShadow:
+                  "0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
                 padding: 8,
                 minWidth: 200,
                 zIndex: 25,
@@ -180,13 +203,7 @@ export default function App(): ReactNode {
                   key={item.page}
                   type="button"
                   onClick={() => handleNavClick(item.page)}
-                  style={{
-                    ...navButtonStyle(page === item.page),
-                    background:
-                      page === item.page
-                        ? "rgb(var(--speedui-primary-soft))"
-                        : "transparent",
-                  }}
+                  style={navButtonStyle(page === item.page)}
                 >
                   {item.label}
                 </button>
