@@ -17,6 +17,11 @@ import { CardDocs } from "./pages/CardDocs";
 import { AlertDocs } from "./pages/AlertDocs";
 import { SpinnerDocs } from "./pages/SpinnerDocs";
 import { LinkDocs } from "./pages/LinkDocs";
+import { AuthCardDocs } from "./pages/AuthCardDocs";
+import { UseFormDocs } from "./pages/UseFormDocs";
+import { ThemeProviderDocs } from "./pages/ThemeProviderDocs";
+import { UseThemeDocs } from "./pages/UseThemeDocs";
+import { TokensDocs } from "./pages/TokensDocs";
 
 type Page =
   | "overview"
@@ -30,7 +35,12 @@ type Page =
   | "card"
   | "alert"
   | "spinner"
-  | "link";
+  | "link"
+  | "authcard"
+  | "useform"
+  | "themeprovider"
+  | "usetheme"
+  | "tokens";
 
 interface NavGroup {
   label: string;
@@ -52,6 +62,10 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    label: "Sections",
+    items: [{ page: "authcard", label: "AuthCard" }],
+  },
+  {
     label: "Components",
     items: [
       { page: "button", label: "Button" },
@@ -61,6 +75,18 @@ const NAV_GROUPS: NavGroup[] = [
       { page: "alert", label: "Alert" },
       { page: "spinner", label: "Spinner" },
       { page: "link", label: "Link" },
+    ],
+  },
+  {
+    label: "Primitives",
+    items: [{ page: "useform", label: "useForm" }],
+  },
+  {
+    label: "Theme",
+    items: [
+      { page: "themeprovider", label: "ThemeProvider" },
+      { page: "usetheme", label: "useTheme" },
+      { page: "tokens", label: "Tokens" },
     ],
   },
 ];
@@ -280,6 +306,11 @@ export default function App(): ReactNode {
         {page === "alert" && <AlertDocs />}
         {page === "spinner" && <SpinnerDocs />}
         {page === "link" && <LinkDocs />}
+        {page === "authcard" && <AuthCardDocs />}
+        {page === "useform" && <UseFormDocs />}
+        {page === "themeprovider" && <ThemeProviderDocs />}
+        {page === "usetheme" && <UseThemeDocs />}
+        {page === "tokens" && <TokensDocs />}
       </main>
     </div>
   );
