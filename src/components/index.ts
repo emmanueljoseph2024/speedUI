@@ -30,3 +30,9 @@ export type { BadgeProps, BadgeVariant, BadgeSize } from "./Badge";
 
 export { Avatar } from "./Avatar";
 export type { AvatarProps, AvatarSize, AvatarStatus } from "./Avatar";
+
+export { Tooltip } from "./Tooltip";
+export type { TooltipProps, TooltipSide } from "./Tooltip";
+
+export { Select } from "./Select";
+export type { SelectProps, SelectSize, SelectOption } from "./Select";

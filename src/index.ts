@@ -66,6 +66,8 @@ export {
   Link,
   Badge,
   Avatar,
+  Tooltip,
+  Select,
 } from "./components";
 export type {
   ButtonProps,
@@ -86,6 +88,11 @@ export type {
   AvatarProps,
   AvatarSize,
   AvatarStatus,
+  TooltipProps,
+  TooltipSide,
+  SelectProps,
+  SelectSize,
+  SelectOption,
 } from "./components";
 
 
