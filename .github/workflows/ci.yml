@@ -55,7 +55,7 @@ jobs:
         run: pnpm build:styles
 
       - name: Build library
-        run: pnpm --filter speedui build
+        run: pnpm --filter speedui-kit build
 
       - name: Test (includes zero-prop gate)
         run: pnpm test
