@@ -1,11 +1,3 @@
-/**
- * Docs site shell — header with hamburger menu, minimal page switcher.
- *
- * The nav lives in a collapsible menu. The backdrop behind the menu
- * uses the header's measured height (not a hardcoded value) so it
- * always starts exactly at the header's bottom edge.
- */
-
 import {
   useEffect,
   useRef,
@@ -13,28 +5,52 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { OverviewDocs } from "./pages/OverviewDocs";
+import { ButtonDocs } from "./pages/ButtonDocs";
 import { LoginDocs } from "./pages/LoginDocs";
 import { SignupDocs } from "./pages/SignupDocs";
 import { PasswordResetDocs } from "./pages/PasswordResetDocs";
 import { DashboardDocs } from "./pages/DashboardDocs";
 
-type Page = "login" | "signup" | "password-reset" | "dashboard";
+type Page =
+  | "overview"
+  | "login"
+  | "signup"
+  | "password-reset"
+  | "dashboard"
+  | "button";
 
-const NAV_ITEMS: { page: Page; label: string }[] = [
-  { page: "login", label: "Login" },
-  { page: "signup", label: "Signup" },
-  { page: "password-reset", label: "PasswordReset" },
-  { page: "dashboard", label: "Dashboard" },
+interface NavGroup {
+  label: string;
+  items: { page: Page; label: string }[];
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    label: "Overview",
+    items: [{ page: "overview", label: "Introduction" }],
+  },
+  {
+    label: "Pages",
+    items: [
+      { page: "login", label: "Login" },
+      { page: "signup", label: "Signup" },
+      { page: "password-reset", label: "PasswordReset" },
+      { page: "dashboard", label: "Dashboard" },
+    ],
+  },
+  {
+    label: "Components",
+    items: [{ page: "button", label: "Button" }],
+  },
 ];
 
 export default function App(): ReactNode {
-  const [page, setPage] = useState<Page>("login");
+  const [page, setPage] = useState<Page>("overview");
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
 
-  // Measure the header's height — used to position the backdrop
-  // exactly at the header's bottom edge (no hardcoded value).
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
@@ -42,7 +58,6 @@ export default function App(): ReactNode {
     const measure = () => setHeaderHeight(el.getBoundingClientRect().height);
     measure();
 
-    // Re-measure on resize (window or header — content may wrap).
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
@@ -89,7 +104,6 @@ export default function App(): ReactNode {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          {/* Brand */}
           <div
             style={{
               width: 24,
@@ -111,7 +125,6 @@ export default function App(): ReactNode {
             Docs
           </span>
 
-          {/* Hamburger button */}
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
@@ -163,8 +176,6 @@ export default function App(): ReactNode {
 
         {menuOpen && (
           <>
-            {/* Backdrop — starts exactly at the header's bottom edge
-                (measured, not hardcoded) */}
             <div
               onClick={() => setMenuOpen(false)}
               style={{
@@ -176,7 +187,6 @@ export default function App(): ReactNode {
               }}
               aria-hidden="true"
             />
-            {/* Menu panel — positioned absolute below the header */}
             <nav
               id="docs-nav-menu"
               aria-label="Docs navigation"
@@ -191,32 +201,59 @@ export default function App(): ReactNode {
                 boxShadow:
                   "0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
                 padding: 8,
-                minWidth: 200,
+                minWidth: 220,
+                maxHeight: "calc(100vh - 100px)",
+                overflowY: "auto",
                 zIndex: 25,
-                display: "flex",
-                flexDirection: "column",
-                gap: 2,
               }}
             >
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.page}
-                  type="button"
-                  onClick={() => handleNavClick(item.page)}
-                  style={navButtonStyle(page === item.page)}
-                >
-                  {item.label}
-                </button>
+              {NAV_GROUPS.map((group, groupIndex) => (
+                <div key={group.label}>
+                  <p
+                    style={{
+                      margin: 0,
+                      padding: "8px 12px 4px",
+                      fontSize: 11,
+                      fontWeight: 600,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.05em",
+                      color: "rgb(var(--speedui-muted))",
+                    }}
+                  >
+                    {group.label}
+                  </p>
+                  {group.items.map((item) => (
+                    <button
+                      key={item.page}
+                      type="button"
+                      onClick={() => handleNavClick(item.page)}
+                      style={navButtonStyle(page === item.page)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                  {groupIndex < NAV_GROUPS.length - 1 && (
+                    <div
+                      style={{
+                        height: 1,
+                        background: "rgb(var(--speedui-border))",
+                        margin: "8px 0",
+                      }}
+                    />
+                  )}
+                </div>
               ))}
             </nav>
           </>
         )}
       </header>
       <main>
+        {page === "overview" && <OverviewDocs />}
         {page === "login" && <LoginDocs />}
         {page === "signup" && <SignupDocs />}
         {page === "password-reset" && <PasswordResetDocs />}
         {page === "dashboard" && <DashboardDocs />}
+        {page === "button" && <ButtonDocs />}
       </main>
     </div>
   );
