@@ -12,7 +12,7 @@
     "noEmit": true,
     "types": ["vite/client"],
     "paths": {
-      "speedui": ["./../src/index.ts"]
+      "speedui-kit": ["./../src/index.ts"]
     }
   },
   "include": ["src"]
