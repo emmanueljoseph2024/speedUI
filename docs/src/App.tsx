@@ -5,14 +5,27 @@
  * proves the concept with a simple nav.
  */
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { LoginDocs } from "./pages/LoginDocs";
 import { SignupDocs } from "./pages/SignupDocs";
+import { PasswordResetDocs } from "./pages/PasswordResetDocs";
 
-type Page = "login" | "signup";
+type Page = "login" | "signup" | "password-reset";
 
 export default function App(): ReactNode {
   const [page, setPage] = useState<Page>("login");
+
+  const navButtonStyle = (active: boolean): CSSProperties => ({
+    background: "none",
+    border: "none",
+    cursor: "pointer",
+    color: active
+      ? "rgb(var(--speedui-primary))"
+      : "rgb(var(--speedui-muted))",
+    fontWeight: active ? 600 : 400,
+    fontSize: 14,
+    padding: 0,
+  });
 
   return (
     <div
@@ -57,44 +70,31 @@ export default function App(): ReactNode {
             <button
               type="button"
               onClick={() => setPage("login")}
-              style={{
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                color:
-                  page === "login"
-                    ? "rgb(var(--speedui-primary))"
-                    : "rgb(var(--speedui-muted))",
-                fontWeight: page === "login" ? 600 : 400,
-                fontSize: 14,
-                padding: 0,
-              }}
+              style={navButtonStyle(page === "login")}
             >
               Login
             </button>
             <button
               type="button"
               onClick={() => setPage("signup")}
-              style={{
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                color:
-                  page === "signup"
-                    ? "rgb(var(--speedui-primary))"
-                    : "rgb(var(--speedui-muted))",
-                fontWeight: page === "signup" ? 600 : 400,
-                fontSize: 14,
-                padding: 0,
-              }}
+              style={navButtonStyle(page === "signup")}
             >
               Signup
+            </button>
+            <button
+              type="button"
+              onClick={() => setPage("password-reset")}
+              style={navButtonStyle(page === "password-reset")}
+            >
+              PasswordReset
             </button>
           </nav>
         </div>
       </header>
       <main>
-        {page === "login" ? <LoginDocs /> : <SignupDocs />}
+        {page === "login" && <LoginDocs />}
+        {page === "signup" && <SignupDocs />}
+        {page === "password-reset" && <PasswordResetDocs />}
       </main>
     </div>
   );
