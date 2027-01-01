@@ -15,3 +15,12 @@ export type {
   PasswordResetRequest,
   PasswordResetConfirm,
 } from "./PasswordReset";
+
+
+export { Dashboard, DASHBOARD_DEFAULTS } from "./Dashboard";
+export type {
+  DashboardProps,
+  DashboardNavItem,
+  DashboardStat,
+  DashboardActivity,
+} from "./Dashboard";

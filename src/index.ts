@@ -97,3 +97,12 @@ export type {
   PasswordResetRequest,
   PasswordResetConfirm,
 } from "./pages";
+
+
+export { Dashboard, DASHBOARD_DEFAULTS } from "./pages";
+export type {
+  DashboardProps,
+  DashboardNavItem,
+  DashboardStat,
+  DashboardActivity,
+} from "./pages";
