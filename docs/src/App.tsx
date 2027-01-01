@@ -22,6 +22,7 @@ import { UseFormDocs } from "./pages/UseFormDocs";
 import { ThemeProviderDocs } from "./pages/ThemeProviderDocs";
 import { UseThemeDocs } from "./pages/UseThemeDocs";
 import { TokensDocs } from "./pages/TokensDocs";
+import { CnDocs } from "./pages/CnDocs";
 
 type Page =
   | "overview"
@@ -40,7 +41,8 @@ type Page =
   | "useform"
   | "themeprovider"
   | "usetheme"
-  | "tokens";
+  | "tokens"
+  | "cn";
 
 interface NavGroup {
   label: string;
@@ -88,6 +90,10 @@ const NAV_GROUPS: NavGroup[] = [
       { page: "usetheme", label: "useTheme" },
       { page: "tokens", label: "Tokens" },
     ],
+  },
+  {
+    label: "Utilities",
+    items: [{ page: "cn", label: "cn" }],
   },
 ];
 
@@ -311,6 +317,7 @@ export default function App(): ReactNode {
         {page === "themeprovider" && <ThemeProviderDocs />}
         {page === "usetheme" && <UseThemeDocs />}
         {page === "tokens" && <TokensDocs />}
+        {page === "cn" && <CnDocs />}
       </main>
     </div>
   );
