@@ -6,11 +6,14 @@ import {
   type ReactNode,
 } from "react";
 import { OverviewDocs } from "./pages/OverviewDocs";
-import { ButtonDocs } from "./pages/ButtonDocs";
 import { LoginDocs } from "./pages/LoginDocs";
 import { SignupDocs } from "./pages/SignupDocs";
 import { PasswordResetDocs } from "./pages/PasswordResetDocs";
 import { DashboardDocs } from "./pages/DashboardDocs";
+import { ButtonDocs } from "./pages/ButtonDocs";
+import { InputDocs } from "./pages/InputDocs";
+import { CheckboxDocs } from "./pages/CheckboxDocs";
+import { CardDocs } from "./pages/CardDocs";
 
 type Page =
   | "overview"
@@ -18,7 +21,10 @@ type Page =
   | "signup"
   | "password-reset"
   | "dashboard"
-  | "button";
+  | "button"
+  | "input"
+  | "checkbox"
+  | "card";
 
 interface NavGroup {
   label: string;
@@ -41,7 +47,12 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: "Components",
-    items: [{ page: "button", label: "Button" }],
+    items: [
+      { page: "button", label: "Button" },
+      { page: "input", label: "Input" },
+      { page: "checkbox", label: "Checkbox" },
+      { page: "card", label: "Card" },
+    ],
   },
 ];
 
@@ -254,6 +265,9 @@ export default function App(): ReactNode {
         {page === "password-reset" && <PasswordResetDocs />}
         {page === "dashboard" && <DashboardDocs />}
         {page === "button" && <ButtonDocs />}
+        {page === "input" && <InputDocs />}
+        {page === "checkbox" && <CheckboxDocs />}
+        {page === "card" && <CardDocs />}
       </main>
     </div>
   );
