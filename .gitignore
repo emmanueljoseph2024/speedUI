@@ -31,3 +31,5 @@ Thumbs.db
 *.log
 npm-debug.log*
 pnpm-debug.log*
+# internal architecture doc
+CONTRIBUTING.md
