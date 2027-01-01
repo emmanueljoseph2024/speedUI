@@ -87,3 +87,6 @@ export type { AuthCardProps } from "./sections";
 /* ─── pages ─────────────────────────────────────────────────── */
 export { Login, LOGIN_DEFAULTS } from "./pages";
 export type { LoginProps, LoginCredentials } from "./pages";
+
+export { Signup, SIGNUP_DEFAULTS } from "./pages";
+export type { SignupProps, SignupCredentials } from "./pages";
