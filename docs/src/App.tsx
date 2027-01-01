@@ -1,16 +1,14 @@
 /**
  * Docs site shell — header, minimal page switcher, current page.
- *
- * A real docs site would grow a router and sidebar; this version
- * proves the concept with a simple nav.
  */
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { LoginDocs } from "./pages/LoginDocs";
 import { SignupDocs } from "./pages/SignupDocs";
 import { PasswordResetDocs } from "./pages/PasswordResetDocs";
+import { DashboardDocs } from "./pages/DashboardDocs";
 
-type Page = "login" | "signup" | "password-reset";
+type Page = "login" | "signup" | "password-reset" | "dashboard";
 
 export default function App(): ReactNode {
   const [page, setPage] = useState<Page>("login");
@@ -88,6 +86,13 @@ export default function App(): ReactNode {
             >
               PasswordReset
             </button>
+            <button
+              type="button"
+              onClick={() => setPage("dashboard")}
+              style={navButtonStyle(page === "dashboard")}
+            >
+              Dashboard
+            </button>
           </nav>
         </div>
       </header>
@@ -95,6 +100,7 @@ export default function App(): ReactNode {
         {page === "login" && <LoginDocs />}
         {page === "signup" && <SignupDocs />}
         {page === "password-reset" && <PasswordResetDocs />}
+        {page === "dashboard" && <DashboardDocs />}
       </main>
     </div>
   );
