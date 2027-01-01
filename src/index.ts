@@ -90,3 +90,10 @@ export type { LoginProps, LoginCredentials } from "./pages";
 
 export { Signup, SIGNUP_DEFAULTS } from "./pages";
 export type { SignupProps, SignupCredentials } from "./pages";
+
+export { PasswordReset, PASSWORD_RESET_DEFAULTS } from "./pages";
+export type {
+  PasswordResetProps,
+  PasswordResetRequest,
+  PasswordResetConfirm,
+} from "./pages";

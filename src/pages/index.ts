@@ -8,3 +8,10 @@ export type { LoginProps, LoginCredentials } from "./Login";
 
 export { Signup, SIGNUP_DEFAULTS } from "./Signup";
 export type { SignupProps, SignupCredentials } from "./Signup";
+
+export { PasswordReset, PASSWORD_RESET_DEFAULTS } from "./PasswordReset";
+export type {
+  PasswordResetProps,
+  PasswordResetRequest,
+  PasswordResetConfirm,
+} from "./PasswordReset";
