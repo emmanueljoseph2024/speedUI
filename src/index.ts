@@ -64,6 +64,8 @@ export {
   Alert,
   Spinner,
   Link,
+  Badge,
+  Avatar,
 } from "./components";
 export type {
   ButtonProps,
@@ -78,7 +80,16 @@ export type {
   SpinnerProps,
   SpinnerSize,
   LinkProps,
+    BadgeProps,
+  BadgeVariant,
+  BadgeSize,
+  AvatarProps,
+  AvatarSize,
+  AvatarStatus,
 } from "./components";
+
+
+
 
 /* ─── sections ──────────────────────────────────────────────── */
 export { AuthCard } from "./sections";

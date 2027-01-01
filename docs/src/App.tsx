@@ -23,6 +23,8 @@ import { ThemeProviderDocs } from "./pages/ThemeProviderDocs";
 import { UseThemeDocs } from "./pages/UseThemeDocs";
 import { TokensDocs } from "./pages/TokensDocs";
 import { CnDocs } from "./pages/CnDocs";
+import { BadgeDocs } from "./pages/BadgeDocs";
+import { AvatarDocs } from "./pages/AvatarDocs";
 
 type Page =
   | "overview"
@@ -42,7 +44,9 @@ type Page =
   | "themeprovider"
   | "usetheme"
   | "tokens"
-  | "cn";
+  | "cn"
+   | "badge"
+  | "avatar";
 
 interface NavGroup {
   label: string;
@@ -77,6 +81,8 @@ const NAV_GROUPS: NavGroup[] = [
       { page: "alert", label: "Alert" },
       { page: "spinner", label: "Spinner" },
       { page: "link", label: "Link" },
+       { page: "badge", label: "Badge" },
+      { page: "avatar", label: "Avatar" },
     ],
   },
   {
@@ -318,6 +324,8 @@ export default function App(): ReactNode {
         {page === "usetheme" && <UseThemeDocs />}
         {page === "tokens" && <TokensDocs />}
         {page === "cn" && <CnDocs />}
+         {page === "badge" && <BadgeDocs />}
+        {page === "avatar" && <AvatarDocs />}
       </main>
     </div>
   );

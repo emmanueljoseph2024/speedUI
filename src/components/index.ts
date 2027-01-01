@@ -24,3 +24,9 @@ export type { SpinnerProps, SpinnerSize } from "./Spinner";
 
 export { Link } from "./Link";
 export type { LinkProps } from "./Link";
+
+export { Badge } from "./Badge";
+export type { BadgeProps, BadgeVariant, BadgeSize } from "./Badge";
+
+export { Avatar } from "./Avatar";
+export type { AvatarProps, AvatarSize, AvatarStatus } from "./Avatar";
