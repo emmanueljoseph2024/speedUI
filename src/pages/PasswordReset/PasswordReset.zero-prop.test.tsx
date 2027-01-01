@@ -89,8 +89,8 @@ describe("PasswordReset · zero-prop gate", () => {
     await userEvent.click(
       screen.getByRole("button", { name: /continue/i }),
     );
-    // Step 2
-    await userEvent.type(screen.getByLabelText(/new password/i), "password123");
+    // Step 2 — exact match avoids the /new password/i regex hitting "Confirm new password"
+    await userEvent.type(screen.getByLabelText(/^new password$/i), "password123");
     await userEvent.type(screen.getByLabelText(/confirm new password/i), "password123");
     await userEvent.click(
       screen.getByRole("button", { name: /reset password/i }),
