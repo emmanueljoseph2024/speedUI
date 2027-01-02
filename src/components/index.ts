@@ -36,3 +36,15 @@ export type { TooltipProps, TooltipSide } from "./Tooltip";
 
 export { Select } from "./Select";
 export type { SelectProps, SelectSize, SelectOption } from "./Select";
+
+
+export { Tabs, TabsList, TabsTrigger, TabsContent } from "./Tabs";
+export type {
+  TabsProps,
+  TabsListProps,
+  TabsTriggerProps,
+  TabsContentProps,
+} from "./Tabs";
+
+export { Table } from "./Table";
+export type { TableProps, TableColumn } from "./Table";

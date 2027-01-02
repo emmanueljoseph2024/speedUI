@@ -27,6 +27,8 @@ import { BadgeDocs } from "./pages/BadgeDocs";
 import { AvatarDocs } from "./pages/AvatarDocs";
 import { TooltipDocs } from "./pages/TooltipDocs";
 import { SelectDocs } from "./pages/SelectDocs";
+import { TabsDocs } from "./pages/TabsDocs";
+import { TableDocs } from "./pages/TableDocs";
 
 type Page =
   | "overview"
@@ -50,7 +52,9 @@ type Page =
    | "badge"
   | "avatar"
     | "tooltip"
-  | "select";
+  | "select"
+    | "tabs"
+  | "table";
 
 interface NavGroup {
   label: string;
@@ -89,6 +93,8 @@ const NAV_GROUPS: NavGroup[] = [
       { page: "avatar", label: "Avatar" },
      { page: "tooltip", label: "Tooltip" },
       { page: "select", label: "Select" },
+       { page: "tabs", label: "Tabs" },
+      { page: "table", label: "Table" },
     ],
   },
   {
@@ -334,6 +340,8 @@ export default function App(): ReactNode {
         {page === "avatar" && <AvatarDocs />}
         {page === "tooltip" && <TooltipDocs />}
         {page === "select" && <SelectDocs />}
+        {page === "tabs" && <TabsDocs />}
+        {page === "table" && <TableDocs />}
       </main>
     </div>
   );

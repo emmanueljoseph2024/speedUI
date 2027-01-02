@@ -68,6 +68,11 @@ export {
   Avatar,
   Tooltip,
   Select,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  Table,
 } from "./components";
 export type {
   ButtonProps,
@@ -93,6 +98,12 @@ export type {
   SelectProps,
   SelectSize,
   SelectOption,
+  TabsProps,
+  TabsListProps,
+  TabsTriggerProps,
+  TabsContentProps,
+  TableProps,
+  TableColumn,
 } from "./components";
 
 
