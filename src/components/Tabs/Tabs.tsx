@@ -21,6 +21,7 @@ import {
   useContext,
   useRef,
   useState,
+  type KeyboardEvent,
   type ReactNode,
 } from "react";
 import { cn } from "../../core/utils/cn";
@@ -85,7 +86,7 @@ export function TabsList({
 }: TabsListProps): ReactNode {
   const ref = useRef<HTMLDivElement>(null);
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const list = ref.current;
     if (!list) return;
     const tabs = Array.from(
@@ -96,7 +97,8 @@ export function TabsList({
 
     let nextIndex = index;
     if (e.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-    else if (e.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+    else if (e.key === "ArrowLeft")
+      nextIndex = (index - 1 + tabs.length) % tabs.length;
     else if (e.key === "Home") nextIndex = 0;
     else if (e.key === "End") nextIndex = tabs.length - 1;
     else return;
