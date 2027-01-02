@@ -29,6 +29,8 @@ import { TooltipDocs } from "./pages/TooltipDocs";
 import { SelectDocs } from "./pages/SelectDocs";
 import { TabsDocs } from "./pages/TabsDocs";
 import { TableDocs } from "./pages/TableDocs";
+import { DropdownDocs } from "./pages/DropdownDocs";
+import { ModalDocs } from "./pages/ModalDocs";
 
 type Page =
   | "overview"
@@ -54,7 +56,9 @@ type Page =
     | "tooltip"
   | "select"
     | "tabs"
-  | "table";
+  | "table"
+    | "dropdown"
+  | "modal";
 
 interface NavGroup {
   label: string;
@@ -95,6 +99,8 @@ const NAV_GROUPS: NavGroup[] = [
       { page: "select", label: "Select" },
        { page: "tabs", label: "Tabs" },
       { page: "table", label: "Table" },
+      { page: "dropdown", label: "Dropdown" },
+      { page: "modal", label: "Modal" },
     ],
   },
   {
@@ -342,6 +348,8 @@ export default function App(): ReactNode {
         {page === "select" && <SelectDocs />}
         {page === "tabs" && <TabsDocs />}
         {page === "table" && <TableDocs />}
+        {page === "dropdown" && <DropdownDocs />}
+        {page === "modal" && <ModalDocs />}
       </main>
     </div>
   );

@@ -73,6 +73,11 @@ export {
   TabsTrigger,
   TabsContent,
   Table,
+    Dropdown,
+  DropdownTrigger,
+  DropdownContent,
+  DropdownItem,
+  Modal,
 } from "./components";
 export type {
   ButtonProps,
@@ -104,6 +109,11 @@ export type {
   TabsContentProps,
   TableProps,
   TableColumn,
+    DropdownProps,
+  DropdownTriggerProps,
+  DropdownContentProps,
+  DropdownItemProps,
+  ModalProps,
 } from "./components";
 
 

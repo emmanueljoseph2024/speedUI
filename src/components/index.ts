@@ -48,3 +48,19 @@ export type {
 
 export { Table } from "./Table";
 export type { TableProps, TableColumn } from "./Table";
+
+export {
+  Dropdown,
+  DropdownTrigger,
+  DropdownContent,
+  DropdownItem,
+} from "./Dropdown";
+export type {
+  DropdownProps,
+  DropdownTriggerProps,
+  DropdownContentProps,
+  DropdownItemProps,
+} from "./Dropdown";
+
+export { Modal } from "./Modal";
+export type { ModalProps } from "./Modal";
