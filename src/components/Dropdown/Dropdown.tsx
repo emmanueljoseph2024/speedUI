@@ -22,6 +22,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type MutableRefObject,
   type ReactNode,
 } from "react";
 import { cn } from "../../core/utils/cn";
@@ -35,8 +36,8 @@ import type {
 interface DropdownContextValue {
   open: boolean;
   setOpen: (o: boolean) => void;
-  triggerRef: React.MutableRefObject<HTMLButtonElement | null>;
-  contentRef: React.MutableRefObject<HTMLDivElement | null>;
+  triggerRef: MutableRefObject<HTMLButtonElement | null>;
+  contentRef: MutableRefObject<HTMLDivElement | null>;
 }
 
 const DropdownContext = createContext<DropdownContextValue | null>(null);

@@ -4,7 +4,6 @@ import {
   DropdownTrigger,
   DropdownContent,
   DropdownItem,
-  Button,
 } from "speedui-kit";
 import { Preview } from "../components/Preview";
 import { CodeBlock } from "../components/CodeBlock";
